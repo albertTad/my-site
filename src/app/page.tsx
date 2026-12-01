@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 
 // Fill in your contact details. Empty values are never rendered as links.
@@ -218,6 +219,40 @@ export default function Page() {
       </section>
 
       <SectionSeparator />
+      <section id="certifications" className="section">
+        <div className="mb-10">
+          <h2 className="section-title">Certifications</h2>
+          <p className="section-subtitle">
+            Professional credentials.
+          </p>
+        </div>
+
+        <div className="card flex min-h-80 flex-col items-center justify-center p-6 text-center">
+          <h3 className="text-lg font-semibold">Certified Kubernetes Application Developer</h3>
+          <p className="mt-2 mb-6 text-sm text-slate-400">The Linux Foundation · CKAD</p>
+          <div
+            data-iframe-width="150"
+            data-iframe-height="270"
+            data-share-badge-id="cfc1ce35-4dcb-4f3a-ace6-7c57ef497b00"
+            data-share-badge-host="https://www.credly.com"
+            className="flex justify-center"
+          />
+          <a
+            href="https://www.credly.com/badges/cfc1ce35-4dcb-4f3a-ace6-7c57ef497b00/public_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+          >
+            Verify credential <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <Script
+          src="https://cdn.credly.com/assets/utilities/embed.js"
+          strategy="afterInteractive"
+        />
+      </section>
+
+      <SectionSeparator />
       {hasContactLinks && (
         <section id="contact" className="section !pb-24">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -278,12 +313,13 @@ function Header() {
           <a className="hover:text-cyan-300" href="#about">About</a>
           <a className="hover:text-cyan-300" href="#projects">Projects</a>
           <a className="hover:text-cyan-300" href="#education">Education</a>
+          <a className="hover:text-cyan-300" href="#certifications">Certifications</a>
           {hasContactLinks && <a className="hover:text-cyan-300" href="#contact">Contact</a>}
         </nav>
         <details className="relative md:hidden">
           <summary className="cursor-pointer rounded-lg border border-[var(--border)] px-3 py-2 text-sm">Menu</summary>
           <nav aria-label="Mobile navigation" className="absolute right-0 top-full mt-3 grid w-44 gap-1 rounded-xl border border-[var(--border)] bg-[#111c2e] p-2 shadow-xl">
-            {["Home", "Projects", "About", "Education", ...(hasContactLinks ? ["Contact"] : [])].map((item) => <a key={item} className="rounded-lg px-3 py-2 text-sm hover:bg-white/5 hover:text-cyan-300" href={`#${item.toLowerCase()}`}>{item}</a>)}
+            {["Home", "Projects", "About", "Education", "Certifications", ...(hasContactLinks ? ["Contact"] : [])].map((item) => <a key={item} className="rounded-lg px-3 py-2 text-sm hover:bg-white/5 hover:text-cyan-300" href={`#${item.toLowerCase()}`}>{item}</a>)}
           </nav>
         </details>
       </div>

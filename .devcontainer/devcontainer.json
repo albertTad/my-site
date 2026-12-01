@@ -1,0 +1,8 @@
+{
+  "name": "Development Environment",
+  "features": {
+    "ghcr.io/devcontainers/features/node:2.1.2.1.2": {
+      "version": "24.23.0"
+    }
+  }
+}
